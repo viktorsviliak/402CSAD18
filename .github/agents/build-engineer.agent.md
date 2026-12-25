@@ -36,7 +36,10 @@ tools: ["read", "edit", "search", "execute"]
 | `/create-build` | виконує skill build-and-test |
 | `/create-actions` | виконує skill github-actions |
 | `/check` | лише перевіряє, нічого не змінює |
-| `/init` | оркестратор: усі команди по черзі |
+| `/project-init` | оркестратор: усі команди по черзі |
+
+Оркестратор має назву `project-init`, бо `/init` у VS Code Copilot є вбудованою
+командою, яка створює `copilot-instructions.md`.
 
 ## Правила роботи з файлами
 1. Перед записом перевір, чи файл існує.

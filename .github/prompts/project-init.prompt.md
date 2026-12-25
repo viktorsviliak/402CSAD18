@@ -2,7 +2,7 @@
 description: "Оркестратор: від порожнього репозиторію до перевіреного проєкту"
 agent: build-engineer
 ---
-# /init
+# /project-init
 
 **Передумови:** Git, Node.js 22.12+, доступ до registry.npmjs.org.
 

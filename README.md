@@ -9,7 +9,7 @@ AI-агент `build-engineer` створює кросплатформний п�
 ## Запуск агента
 1. Відкрити репозиторій у VS Code з GitHub Copilot.
 2. У Copilot Chat вибрати агента `build-engineer`.
-3. Виконати `/init`.
+3. Виконати `/project-init`.
 
 Окремі команди: `/git-init`, `/create-project`, `/create-build`,
 `/create-actions`, `/check`.
