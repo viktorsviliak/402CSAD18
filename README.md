@@ -21,4 +21,5 @@ npm run build
 node dist/hello.js
 ```
 
-Документація: [архітектура](docs/architecture.md), [використання](docs/usage.md).
+Документація: [архітектура](docs/architecture.md), [використання](docs/usage.md),
+[журнал AI](docs/ai-log.md).
