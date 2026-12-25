@@ -1,0 +1,3 @@
+read_verilog rtl/spi_clk_gen.v rtl/spi_master_tx.v rtl/spi_master_rx.v rtl/spi_top.v
+synth_ice40 -top spi_top -json syn/spi_top.json
+stat
