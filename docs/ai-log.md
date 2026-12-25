@@ -9,9 +9,10 @@ Claude за завданням студента. Формат файлів аг�
 | 1 | Виконати лабораторну за методичкою, варіант 18: TypeScript, npm scripts, Vitest | Визначено структуру агента |
 | 2 | Створити manifest `build-engineer` | Роль, правила, заборони, критерії завершення |
 | 3 | Створити skills | `project-scaffold`, `build-and-test`, `github-actions` |
-| 4 | Створити commands і оркестратор `init` | 6 файлів у `.github/prompts` |
+| 4 | Створити commands і оркестратор | 6 файлів у `.github/prompts` |
 | 5 | Перетворити `/check` на відтворювану перевірку | `scripts/check.mjs`, 11 перевірок |
-| 6 | Виконати кроки `init` у `feature/hello-world` | Проєкт, тест, `ci.sh`, `ci.bat`, `ci.yml` |
+| 6 | Виконати кроки оркестратора у `feature/hello-world` | Проєкт, тест, `ci.sh`, `ci.bat`, `ci.yml` |
+| 7 | Усунути збіг назви з вбудованою `/init` | Команда `/project-init` |
 
 ## Помилка 1: кеш Vitest у Git
 **Ознака.** Після `create-actions` перевірка 11 дала FAIL:
@@ -32,6 +33,14 @@ Claude за завданням студента. Формат файлів аг�
 У `BasicAddition` очікуване значення замінено з 5 на 6. `check.mjs` показав
 `AssertionError: expected 5 to be 6`, `STATUS: FAILED` і код 1; `ci.sh` теж
 завершився з кодом 1. Зміну скасовано.
+
+## Помилка 3: назва команди-оркестратора
+**Ознака.** Під час перевірки з'ясовано, що в VS Code Copilot уже є вбудована
+команда `/init`, яка створює `.github/copilot-instructions.md`. Файл
+`init.prompt.md` мав би таку саму назву команди.
+
+**Виправлення.** Оркестратор перейменовано на `project-init` у промпті,
+manifest, документації та `check.mjs`. Проєкт повторно перевірено: 11/11 PASS.
 
 ## Прийняті рішення
 - `/check` має окремий скрипт: таблиця PASS/FAIL не залежить від того, як
