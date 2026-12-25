@@ -9,6 +9,7 @@ const run = (cmd) => {
 };
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : "");
 const missing = (files) => files.filter((f) => !existsSync(f));
+const needPackage = () => (existsSync("package.json") ? null : "немає package.json, спершу /create-build");
 const results = [];
 const check = (name, fn) => {
   let error;
@@ -39,15 +40,19 @@ check("файли проєкту на місці", () =>
   missing(["src/hello.ts", "src/calculator.ts", "tests/calculator.test.ts", "package.json",
     "package-lock.json", "tsconfig.json", "ci.sh", "ci.bat", ".gitignore"]).join(", ") || null);
 check("складання: npm run build", () => {
+  // Без проєкту нічого не запускаємо: npx створив би кеш поза .gitignore.
+  if (needPackage()) return needPackage();
   if (!existsSync("node_modules") && !run("npm ci").ok) return "npm ci завершився з помилкою";
   const r = run("npm run build");
   return r.ok && existsSync("dist/hello.js") ? null : r.out.trim().split("\n").slice(-3).join(" ");
 });
 check("запуск: Hello, World!", () => {
+  if (!existsSync("dist/hello.js")) return "немає dist/hello.js";
   const r = run("node dist/hello.js");
   return r.ok && r.out.startsWith("Hello, World!") ? null : r.out.trim().split("\n")[0];
 });
 check("тест BasicAddition", () => {
+  if (needPackage()) return needPackage();
   const r = run("npx vitest run --reporter=verbose");
   if (r.ok && /BasicAddition/.test(r.out)) return null;
   return r.out.split("\n").find((l) => /Error:/.test(l))?.trim() ?? "тест не пройшов або не знайдений";
