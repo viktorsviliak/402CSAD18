@@ -4,7 +4,7 @@
 
 ## Агент
 1. Перейти на гілку `develop` і створити `feature/...`.
-2. Copilot Chat, агент `build-engineer`, команда `/init`.
+2. Copilot Chat, агент `build-engineer`, команда `/project-init`.
 3. Перевірка результату: `/check` або `node scripts/check.mjs`.
 
 ## Проєкт

@@ -21,7 +21,7 @@ const check = (name, fn) => {
 const agent = ".github/agents/build-engineer.agent.md";
 const skills = ["project-scaffold", "build-and-test", "github-actions"].map((s) => `.github/skills/${s}/SKILL.md`);
 const steps = ["git-init", "create-project", "create-build", "create-actions", "check"];
-const prompts = [...steps, "init"].map((c) => `.github/prompts/${c}.prompt.md`);
+const prompts = [...steps, "project-init"].map((c) => `.github/prompts/${c}.prompt.md`);
 
 check("manifest: роль, заборони, критерії завершення", () => {
   const lost = ["## Роль", "## Заборонені дії", "## Критерії завершення"].filter((h) => !read(agent).includes(h));
@@ -32,7 +32,7 @@ check("skills: вхід, вихід, перевірки", () => {
   return bad.length ? bad.join(", ") : null;
 });
 check("commands: 5 операцій і оркестратор", () => missing(prompts).join(", ") || null);
-check("init: правильний порядок команд", () => {
+check("project-init: правильний порядок команд", () => {
   const pos = steps.map((s) => read(prompts[5]).indexOf(`](${s}.prompt.md)`));
   return pos.every((p, i) => p >= 0 && (i === 0 || p > pos[i - 1])) ? null : `позиції ${pos}`;
 });
